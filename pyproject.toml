@@ -1,0 +1,13 @@
+[project]
+name = "supplier-intelligence"
+version = "0.1.0"
+requires-python = ">=3.11,<3.14"
+dependencies = ["fastapi", "uvicorn", "pydantic>=2,<3", "langgraph>=1,<2", "langgraph-checkpoint-sqlite>=3,<4", "mcp>=1.20,<2", "scikit-learn"]
+
+[project.optional-dependencies]
+agents = ["crewai>=1.15,<2"]
+test = ["pytest", "httpx"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
