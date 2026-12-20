@@ -11,5 +11,12 @@ jobs:
         with:
           python-version: '3.13'
       - run: pip install '.[test]'
-      - run: pytest -q
+      - run: python -m pip install pytest-cov
+      - run: python -m pytest -q --cov=app --cov-report=term-missing --junitxml=results.xml
+      - name: Publish test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: results.xml
       - run: docker build -t supplier-intelligence:ci .
