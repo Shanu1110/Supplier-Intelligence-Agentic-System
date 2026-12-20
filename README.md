@@ -1,14 +1,23 @@
-# Supplier Intelligence: Autonomous Multi-Agent Governance & Risk Evaluation Platform
+# Supplier Intelligence
 
-[![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
-[![LangGraph](https://img.shields.io/badge/LangGraph-1.2+-blueviolet.svg)](https://github.com/langchain-ai/langgraph)
-[![CrewAI](https://img.shields.io/badge/CrewAI-1.15+-orange.svg)](https://www.crewai.com/)
-[![MCP](https://img.shields.io/badge/Model_Context_Protocol-MCP-green.svg)](https://modelcontextprotocol.io/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.100+-green.svg)](https://fastapi.tiangolo.com/)
-[![Docker](https://img.shields.io/badge/Docker-Enabled-2496ED.svg)](https://www.docker.com/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+Review synthetic supplier records against policy. The analyst gathers evidence, deterministic rules restrict decisions and a separate reviewer approves or rejects the case.
 
-An enterprise-grade, agentic risk assessment and governance workflow. Supplier evaluations retrieve ERP evidence over Anthropic's **Model Context Protocol (MCP)**, retrieve internal policy passages via lexical RAG, synthesize advisory narratives through a **CrewAI multi-agent team**, enforce versioned deterministic risk rules, persist execution states using **LangGraph durable checkpoints**, and pause for human-in-the-loop (HITL) reviewer decisions.
+**[Interactive walkthrough](https://shanu1110.github.io/Portfolio-Shanu/demos/#supplier)** · [Engineering decisions](#engineering-decisions) · [Test evidence](#test-evidence) · [![CI](https://github.com/Shanu1110/Supplier-Intelligence-Agentic-System/actions/workflows/ci.yml/badge.svg)](https://github.com/Shanu1110/Supplier-Intelligence-Agentic-System/actions/workflows/ci.yml)
+
+[![Supplier Intelligence portfolio walkthrough](https://raw.githubusercontent.com/Shanu1110/Shanu1110/565ebdc1edb3c3e1246a00e0241858684d1cdcb6/previews/supplier.png)](https://shanu1110.github.io/Portfolio-Shanu/demos/#supplier)
+
+## Engineering decisions
+
+- **Rules own the decision.** The narrative can explain evidence but cannot clear a screening block. This makes policy changes explicit and requires maintaining versioned rules.
+- **Checkpoints preserve review state.** Restart the local API between assessment and approval to exercise recovery. SQLite is convenient for a single host. Distributed deployment needs a shared persistence strategy.
+- **Optional CrewAI analysis** adds a second review of the narrative at the cost of provider latency. The default demo runs without a paid model.
+
+
+## Test evidence
+
+[GitHub Actions run](https://github.com/Shanu1110/Supplier-Intelligence-Agentic-System/actions/runs/50651548367) · **13 tests passed** · 1 skipped · 82% statement coverage of `app`. The run includes a downloadable JUnit report. Coverage applies only to the named code.
+
+After [local setup](#start-here), run `python -m pytest -q` inside the environment. CI also builds the container. See the [earlier verification record](VERIFICATION.md) for separate MCP and CrewAI checks and their limits.
 
 ## Start here
 
