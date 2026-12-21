@@ -1,4 +1,10 @@
-# Verification record — 2026-10-30
+# Supplier Intelligence test evidence
+
+The [December 20, 2026 CI run](https://github.com/Shanu1110/Supplier-Intelligence-Agentic-System/actions/runs/50651548367) reported **13 passed and 1 skipped**. The skip does not count as a pass. The base install omits the optional agent dependency.
+
+The October log below combines two separate local invocations. Its 11 + 3 passes do not establish 14 passing integration tests in a single run. Use the CI result above for the comparable suite and check the JUnit report for individual cases.
+
+## Historical local record — 2026-10-30
 
 Environment: Windows, CPython 3.13.0. Dependencies installed in an isolated workspace environment. Selected versions: CrewAI 1.15.33, LangGraph 1.2.18, FastAPI 0.162.0, Pydantic 2.12.5. See requirements-tested.txt for the full installed snapshot; it includes Windows-specific dependencies and is not a cross-platform lock.
 
@@ -23,7 +29,7 @@ Three invalid-evidence cases (-1, 101 and NaN overdue percentages) were run sepa
 
 - No paid or live provider call. Live CrewAI adapter exists, but grounding quality, model compatibility, latency, cost and provider failure behavior need authorized testing.
 - Docker executable exists but Docker Desktop's Linux engine pipe was unavailable. Image recipe has not been built or run here.
-- GitHub Actions workflow is provided but has not run on GitHub. Its base test install skips the optional CrewAI contract test unless the agents extra is installed.
+- At the time of this local check, the workflow had not yet run on GitHub. Its base test install skips the optional CrewAI contract test unless the agents extra is installed.
 - AWS and GCP deployment designs are guidance only; no infrastructure, IAM policy, cloud resources or deployment was created.
 - Production multi-tenancy, individual identity, distributed concurrency, PostgreSQL, queue workers, semantic vector retrieval, source freshness, request idempotency, external ERP writes, tamper-evident auditing, telemetry backend, load/failover/security testing and cross-run memory are planned work.
 
