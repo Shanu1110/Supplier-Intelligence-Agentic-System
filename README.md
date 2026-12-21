@@ -17,6 +17,8 @@ Review synthetic supplier records against policy. The analyst gathers evidence, 
 
 [GitHub Actions run](https://github.com/Shanu1110/Supplier-Intelligence-Agentic-System/actions/runs/50651548367) · **13 tests passed** · 1 skipped · 82% statement coverage of `app`. The run includes a downloadable JUnit report. Coverage applies only to the named code.
 
+The [October local record](VERIFICATION.md) reports 11 passes in one invocation and three more in a separate filtered run. For the default CI suite, count only the 13 passes above. The optional CrewAI test was skipped.
+
 After [local setup](#start-here), run `python -m pytest -q` inside the environment. CI also builds the container. See the [earlier verification record](VERIFICATION.md) for separate MCP and CrewAI checks and their limits.
 
 ## Start here
